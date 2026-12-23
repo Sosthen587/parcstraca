@@ -68,7 +68,7 @@ export function GateModal({
               <strong>
                 {isReturn
                   ? 'Vous confirmez le retour de ce camion ?'
-                  : 'Vous confirmez la sortie de ce camion ?'}
+                       }
               </strong>
               <span>
                 {mission.truck} · {mission.trailer}
