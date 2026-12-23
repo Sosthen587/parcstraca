@@ -74,7 +74,8 @@ export function AppShell({ profile, language, setLanguage }: AppShellProps) {
 
   const validate = (mission: Mission) => void perform(() => validateMission(mission.id, profile.id))
 
-  const driverMission = missions[0] ?? null
+  const driverMission =
+    missions.find((mission) => ['prévue', 'validée', 'sortie'].includes(mission.status)) ?? null
 
   return (
     <div className={`app-shell ${role === 'driver' ? 'driver-mode' : ''}`}>
