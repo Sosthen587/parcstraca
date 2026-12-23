@@ -20,7 +20,6 @@ export function AdminSidebar({
         >
           <Icon size={19} />
           <span>{label}</span>
-          {id === 'alerts' && <b>3</b>}
         </button>
       ))}
       <div className="sidebar-divider" />

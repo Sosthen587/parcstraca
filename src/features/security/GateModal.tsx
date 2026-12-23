@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Check, CircleAlert, LogOut, X, ArrowLeft } from 'lucide-react'
+import { ArrowLeft, Check, LogIn, LogOut, X } from 'lucide-react'
 import type { Mission } from '@/lib/types'
 import { initials } from '@/lib/format'
 
@@ -13,13 +13,21 @@ export function GateModal({
   onComplete: () => void
 }) {
   const [confirmed, setConfirmed] = useState(false)
+  const isReturn = mission.status === 'sortie'
+  const ActionIcon = isReturn ? LogIn : LogOut
   return (
     <div className="modal-backdrop">
       <div className="modal-card gate-modal">
         <div className="modal-header">
           <div>
             <p className="eyebrow">Contrôle au portail</p>
-            <h2>{confirmed ? 'Confirmer le passage' : 'Vérifier avant de laisser sortir'}</h2>
+            <h2>
+              {confirmed
+                ? 'Confirmer le passage'
+                : isReturn
+                  ? 'Vérifier avant de laisser entrer'
+                  : 'Vérifier avant de laisser sortir'}
+            </h2>
           </div>
           <button className="icon-button" onClick={onClose}>
             <X size={19} />
@@ -50,9 +58,6 @@ export function GateModal({
             <button className="confirm-reading" onClick={() => setConfirmed(true)}>
               <Check size={22} /> Plaques conformes
             </button>
-            <button className="flag-reading">
-              <CircleAlert size={18} /> Plaque différente
-            </button>
           </>
         ) : (
           <>
@@ -60,14 +65,18 @@ export function GateModal({
               <span className="confirm-icon">
                 <Check size={34} />
               </span>
-              <strong>Vous confirmez la sortie de ce camion ?</strong>
+              <strong>
+                {isReturn
+                  ? 'Vous confirmez le retour de ce camion ?'
+                  : 'Vous confirmez la sortie de ce camion ?'}
+              </strong>
               <span>
                 {mission.truck} · {mission.trailer}
               </span>
               <small>Cette action sera enregistrée avec votre nom et l’heure.</small>
             </div>
             <button className="confirm-reading" onClick={onComplete}>
-              <LogOut size={20} /> Confirmer « Sorti »
+              <ActionIcon size={20} /> {isReturn ? 'Confirmer « Rentré »' : 'Confirmer « Sorti »'}
             </button>
             <button className="modal-secondary" onClick={() => setConfirmed(false)}>
               <ArrowLeft size={16} /> Revenir à la vérification
