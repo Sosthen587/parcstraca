@@ -30,7 +30,8 @@ supabase/
 
 ## État
 
-- Lot 1 : architecture, connexion réelle par code (blocage après 5 erreurs), rôles.
-- Lot 2 : missions lues depuis la vue `mission_board` avec mise à jour en direct ; la sécurité confirme sorties et retours (table `gate_events`, statut mis à jour par un trigger qui refuse les transitions invalides) ; l'administrateur valide les missions prévues.
-- Pas encore fait : création de mission dans l'appli (à saisir en base pour l'instant), demande de sortie du chauffeur, pointage photo, file hors ligne, audio, lecture automatique des photos.
-- Le pointage du chauffeur est une démonstration jusqu'au lot 3. Les pages Parc roulant et Alertes sont vides volontairement.
+- Lot 1 : architecture, connexion par code (blocage après 5 erreurs), rôles.
+- Lot 2 : missions en direct ; la sécurité confirme sorties et retours (trigger qui refuse les transitions invalides) ; l'administrateur valide.
+- Lot 3 : l'administrateur crée utilisateurs (avec code), véhicules, remorques, affectations et missions depuis l'appli. La base refuse deux missions actives pour le même chauffeur, véhicule ou remorque.
+- À faire : demande de sortie imprévue, pointage photo avec GPS, lecture du kilométrage, file hors ligne, audio, alertes, péages, chefs de chantier.
+- Les suppressions sont volontairement impossibles depuis l'appli (traçabilité) : on désactive.

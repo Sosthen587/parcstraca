@@ -1,6 +1,6 @@
-import { Settings2, ShieldCheck, Users } from 'lucide-react'
-import type { AdminView } from '@/lib/types'
+import { ShieldCheck } from 'lucide-react'
 import { navItems } from '@/features/admin/navItems'
+import type { AdminView } from '@/lib/types'
 
 export function AdminSidebar({
   active,
@@ -22,22 +22,12 @@ export function AdminSidebar({
           <span>{label}</span>
         </button>
       ))}
-      <div className="sidebar-divider" />
-      <div className="sidebar-section-label">Gestion</div>
-      <button className="sidebar-item">
-        <Users size={19} />
-        <span>Chauffeurs</span>
-      </button>
-      <button className="sidebar-item">
-        <Settings2 size={19} />
-        <span>Paramètres</span>
-      </button>
       <div className="sidebar-footer">
         <div className="security-mini">
           <ShieldCheck size={19} />
           <div>
-            <strong>Données protégées</strong>
-            <span>Dernière sauvegarde · 08:30</span>
+            <strong>Journal protégé</strong>
+            <span>Aucune suppression possible</span>
           </div>
         </div>
       </div>

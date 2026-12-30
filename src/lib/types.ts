@@ -1,5 +1,5 @@
 export type Role = 'driver' | 'security' | 'admin'
-export type AdminView = 'overview' | 'missions' | 'fleet' | 'alerts'
+export type AdminView = 'overview' | 'missions' | 'fleet' | 'drivers' | 'alerts'
 export type Language = 'français' | 'fon'
 export type MissionStatus = 'prévue' | 'validée' | 'sortie' | 'rentrée' | 'clôturée' | 'annulée'
 

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Header } from '@/components/Header'
 import { EmptyState } from '@/components/EmptyState'
 import { LanguageModal } from '@/components/LanguageModal'
+import { NewMissionModal } from '@/features/admin/NewMissionModal'
 import { AdminHome } from '@/features/admin/AdminHome'
 import { AdminSidebar } from '@/features/admin/AdminSidebar'
 import { useAuth } from '@/features/auth/AuthProvider'
@@ -13,7 +14,7 @@ import { GateModal } from '@/features/security/GateModal'
 import { SecurityHome } from '@/features/security/SecurityHome'
 import type { AdminView, Language, Mission, Profile } from '@/lib/types'
 
-type Modal = 'checkin' | 'language' | null
+type Modal = 'checkin' | 'language' | 'newMission' | null
 
 function useOnlineStatus(): boolean {
   const [online, setOnline] = useState(navigator.onLine)
@@ -119,7 +120,14 @@ export function AppShell({ profile, language, setLanguage }: AppShellProps) {
           />
         )}
         {!loading && role === 'admin' && (
-          <AdminHome view={adminView} name={profile.full_name} missions={missions} onValidate={validate} />
+          <AdminHome
+            view={adminView}
+            name={profile.full_name}
+            missions={missions}
+            onValidate={validate}
+            onNewMission={() => setModal('newMission')}
+            currentUserId={profile.id}
+          />
         )}
       </div>
       {modal === 'checkin' && (
@@ -133,6 +141,15 @@ export function AppShell({ profile, language, setLanguage }: AppShellProps) {
       )}
       {gateTarget && (
         <GateModal mission={gateTarget} onClose={() => setGateTarget(null)} onComplete={confirmGateEvent} />
+      )}
+      {modal === 'newMission' && (
+        <NewMissionModal
+          onClose={() => setModal(null)}
+          onDone={() => {
+            setModal(null)
+            void reload()
+          }}
+        />
       )}
       {modal === 'language' && (
         <LanguageModal language={language} setLanguage={setLanguage} onClose={() => setModal(null)} />
