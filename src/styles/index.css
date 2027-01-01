@@ -326,3 +326,14 @@ h1 { letter-spacing: -.04em; }
 .muted-row td { color: #8a979f; }
 .row-actions { display: flex; gap: 14px; justify-content: flex-end; white-space: nowrap; }
 .section-title { font-size: 1.05rem; margin: 24px 0 12px; }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 12px; margin: 4px 0 18px; }
+.search-input, .filter-select { height: 44px; padding: 0 14px; border: 1px solid #cdd6dc; border-radius: 10px; font: inherit; background: #fff; }
+.search-input { flex: 1 1 320px; }
+.admin-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.more-button { display: block; margin: 12px auto 0; }
+.import-body { display: grid; gap: 14px; margin-top: 8px; }
+.import-summary { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.import-issues { max-height: 240px; overflow: auto; padding: 12px 14px; border-radius: 10px; background: #fff4e5; color: #6b3f00; font-size: .88rem; }
+.import-issues strong { display: flex; align-items: center; gap: 6px; }
+.import-issues ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 4px; }

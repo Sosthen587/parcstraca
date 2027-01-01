@@ -24,5 +24,3 @@ export function friendlyError(error: unknown): string {
 export function isWeakPin(pin: string): boolean {
   return /^(\d)\1{3}$/.test(pin) || ['1234', '4321', '0123', '3210'].includes(pin)
 }
-
-export const normalizePhone = (value: string) => value.replace(/\D/g, '')

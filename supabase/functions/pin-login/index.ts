@@ -9,7 +9,8 @@ Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })
 
   const { phone, pin } = await req.json().catch(() => ({}))
-  const normalized = String(phone ?? '').replace(/\D/g, '')
+  const digits = String(phone ?? '').replace(/\D/g, '')
+  const normalized = digits.length === 13 && digits.startsWith('229') ? digits.slice(3) : digits
   if (normalized.length < 8 || !/^\d{4}$/.test(String(pin ?? ''))) return json(GENERIC, 400)
 
   const url = Deno.env.get('SUPABASE_URL')!

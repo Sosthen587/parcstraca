@@ -8,7 +8,7 @@ interface MissionBoardRow {
   validated_at: string | null
   driver_name: string
   vehicle_registration: string
-  current_mileage: number
+  current_mileage: number | null
   trailer_registration: string | null
 }
 
@@ -31,7 +31,7 @@ function toMission(row: MissionBoardRow): Mission {
     validatedAt: row.validated_at ? timeFormat.format(new Date(row.validated_at)) : null,
     status: row.status,
     fuel: null,
-    mileage: `${row.current_mileage.toLocaleString('fr-FR')} km`,
+    mileage: row.current_mileage === null ? '—' : `${row.current_mileage.toLocaleString('fr-FR')} km`,
   }
 }
 

@@ -2,6 +2,9 @@ import { useEffect, useState } from 'react'
 import { Header } from '@/components/Header'
 import { EmptyState } from '@/components/EmptyState'
 import { LanguageModal } from '@/components/LanguageModal'
+import { downloadTemplate, exportMissions } from '@/features/imports/exports'
+import { ImportModal } from '@/features/imports/ImportModal'
+import { prepareMissions } from '@/features/imports/prepare'
 import { NewMissionModal } from '@/features/admin/NewMissionModal'
 import { AdminHome } from '@/features/admin/AdminHome'
 import { AdminSidebar } from '@/features/admin/AdminSidebar'
@@ -14,7 +17,7 @@ import { GateModal } from '@/features/security/GateModal'
 import { SecurityHome } from '@/features/security/SecurityHome'
 import type { AdminView, Language, Mission, Profile } from '@/lib/types'
 
-type Modal = 'checkin' | 'language' | 'newMission' | null
+type Modal = 'checkin' | 'language' | 'newMission' | 'importMissions' | null
 
 function useOnlineStatus(): boolean {
   const [online, setOnline] = useState(navigator.onLine)
@@ -126,6 +129,8 @@ export function AppShell({ profile, language, setLanguage }: AppShellProps) {
             missions={missions}
             onValidate={validate}
             onNewMission={() => setModal('newMission')}
+            onImportMissions={() => setModal('importMissions')}
+            onExportMissions={() => void perform(exportMissions)}
             currentUserId={profile.id}
           />
         )}
@@ -149,6 +154,17 @@ export function AppShell({ profile, language, setLanguage }: AppShellProps) {
             setModal(null)
             void reload()
           }}
+        />
+      )}
+      {modal === 'importMissions' && (
+        <ImportModal
+          title="Importer des missions"
+          eyebrow="Missions"
+          hint="Colonnes : Date, Chauffeur (téléphone, N° ou nom), Immatriculation, Remorque (facultatif), Destination. Sans immatriculation, le véhicule affecté au chauffeur est utilisé. Les missions sont créées au statut « prévue », à valider ensuite."
+          prepare={prepareMissions}
+          onTemplate={() => void downloadTemplate('missions')}
+          onClose={() => setModal(null)}
+          onDone={() => void reload()}
         />
       )}
       {modal === 'language' && (

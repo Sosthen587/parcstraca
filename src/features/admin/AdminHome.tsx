@@ -1,4 +1,4 @@
-import { FileCheck2 } from 'lucide-react'
+import { Download, FileCheck2, Upload } from 'lucide-react'
 import type { AdminView, Mission } from '@/lib/types'
 import { DashboardMetrics } from '@/features/admin/DashboardMetrics'
 import { MissionTable } from '@/features/admin/MissionTable'
@@ -13,6 +13,8 @@ export function AdminHome({
   missions: missionRows,
   onValidate,
   onNewMission,
+  onImportMissions,
+  onExportMissions,
   currentUserId,
 }: {
   view: AdminView
@@ -20,6 +22,8 @@ export function AdminHome({
   missions: Mission[]
   onValidate: (mission: Mission) => void
   onNewMission: () => void
+  onImportMissions: () => void
+  onExportMissions: () => void
   currentUserId: string
 }) {
   const today = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'full', timeZone: 'Africa/Porto-Novo' }).format(
@@ -38,6 +42,12 @@ export function AdminHome({
           <p className="page-subtitle">Voici l’état des missions du jour.</p>
         </div>
         <div className="admin-actions">
+          <button className="outline-button" onClick={onExportMissions}>
+            <Download size={17} /> Exporter
+          </button>
+          <button className="outline-button" onClick={onImportMissions}>
+            <Upload size={17} /> Importer
+          </button>
           <button className="primary-small" onClick={onNewMission}>
             <FileCheck2 size={17} /> Nouvelle mission
           </button>

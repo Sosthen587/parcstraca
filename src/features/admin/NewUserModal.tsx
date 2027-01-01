@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Field, Modal } from '@/components/Modal'
-import { friendlyError, isWeakPin, normalizePhone } from '@/lib/errors'
+import { friendlyError, isWeakPin } from '@/lib/errors'
+import { canonicalPhone } from '@/lib/phone'
 import { useSubmit } from '@/lib/useSubmit'
 import { createUser } from './api'
 
@@ -14,7 +15,7 @@ export function NewUserModal({ onClose, onDone }: { onClose: () => void; onDone:
 
   const onSubmit = (event: FormEvent) => {
     event.preventDefault()
-    const digits = normalizePhone(phone)
+    const digits = canonicalPhone(phone)
     if (fullName.trim().length < 3) return setFormError('Entrez le nom complet.')
     if (digits.length < 8 || digits.length > 15)
       return setFormError('Le numéro doit contenir 8 à 15 chiffres.')

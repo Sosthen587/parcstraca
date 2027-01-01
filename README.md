@@ -33,5 +33,6 @@ supabase/
 - Lot 1 : architecture, connexion par code (blocage après 5 erreurs), rôles.
 - Lot 2 : missions en direct ; la sécurité confirme sorties et retours (trigger qui refuse les transitions invalides) ; l'administrateur valide.
 - Lot 3 : l'administrateur crée utilisateurs (avec code), véhicules, remorques, affectations et missions depuis l'appli. La base refuse deux missions actives pour le même chauffeur, véhicule ou remorque.
+- Lot 4 : import et export Excel (flotte, conducteurs, missions), champs complets de la flotte conservés pour la future liaison Odoo, génération des codes en masse, recherche, kilométrage initial fixé au premier relevé.
 - À faire : demande de sortie imprévue, pointage photo avec GPS, lecture du kilométrage, file hors ligne, audio, alertes, péages, chefs de chantier.
 - Les suppressions sont volontairement impossibles depuis l'appli (traçabilité) : on désactive.

@@ -6,27 +6,52 @@ export interface StaffMember {
   phone: string
   role: 'driver' | 'security' | 'admin'
   active: boolean
+  employee_no: string | null
+  qualification: string | null
+  has_code: boolean
   vehicleId: string | null
   vehicle: string | null
 }
-export interface Vehicle {
-  id: string
-  registration: string
-  vehicle_type: 'porteur' | 'tracteur'
-  make: string
-  model: string
-  current_mileage: number
-  active: boolean
-}
-export interface Trailer {
+
+export type VehicleKind = 'tracteur' | 'porteur' | 'leger' | 'bus' | 'engin' | 'installation'
+
+export interface Asset {
   id: string
   registration: string
   active: boolean
+  make: string | null
+  model: string | null
+  fleet_no: number | null
+  category: string | null
+  type_label: string | null
+  card_model: string | null
+  first_registration_date: string | null
+  registration_date: string | null
+  engine_number: string | null
+  engine_power: number | null
+  empty_weight_kg: number | null
+  payload_kg: number | null
+  origin: string | null
+  axle_count: number | null
+  chassis_number: string | null
+  condition_status: 'operationnel' | 'en_panne' | 'a_vendre' | 'en_panne_a_vendre' | null
+  location: string | null
+  structure: string | null
 }
+
+export interface Vehicle extends Asset {
+  vehicle_type: VehicleKind
+  current_mileage: number | null
+}
+
+export type Trailer = Asset
 
 export async function fetchStaff(): Promise<StaffMember[]> {
   const [users, assignments] = await Promise.all([
-    supabase.from('users').select('id, full_name, phone, role, active').order('full_name'),
+    supabase
+      .from('users')
+      .select('id, full_name, phone, role, active, employee_no, qualification, has_code')
+      .order('full_name'),
     supabase.from('assignments').select('driver_id, vehicle_id, vehicles(registration)').is('ends_at', null),
   ])
   if (users.error) throw users.error
@@ -96,7 +121,13 @@ export async function assignVehicle(driverId: string, vehicleId: string): Promis
   if (error) throw error
 }
 
-export async function createVehicle(input: Omit<Vehicle, 'id' | 'active'>): Promise<void> {
+export async function createVehicle(input: {
+  registration: string
+  vehicle_type: VehicleKind
+  make: string
+  model: string
+  current_mileage: number | null
+}): Promise<void> {
   const { error } = await supabase.from('vehicles').insert({ ...input, active: true })
   if (error) throw error
 }

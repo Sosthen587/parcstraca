@@ -1,14 +1,14 @@
 import { useState, type FormEvent } from 'react'
 import { Field, Modal } from '@/components/Modal'
 import { useSubmit } from '@/lib/useSubmit'
-import { createTrailer, createVehicle } from './api'
+import { createTrailer, createVehicle, type VehicleKind } from './api'
 
 export function NewVehicleModal({ onClose, onDone }: { onClose: () => void; onDone: () => void }) {
   const [registration, setRegistration] = useState('')
-  const [type, setType] = useState<'tracteur' | 'porteur'>('tracteur')
+  const [type, setType] = useState<VehicleKind>('tracteur')
   const [make, setMake] = useState('')
   const [model, setModel] = useState('')
-  const [mileage, setMileage] = useState('0')
+  const [mileage, setMileage] = useState('')
   const [formError, setFormError] = useState<string | null>(null)
   const { busy, error, submit } = useSubmit(onDone)
 
@@ -23,7 +23,7 @@ export function NewVehicleModal({ onClose, onDone }: { onClose: () => void; onDo
         vehicle_type: type,
         make: make.trim(),
         model: model.trim(),
-        current_mileage: Math.max(0, Number(mileage) || 0),
+        current_mileage: mileage ? Number(mileage) : null,
       }),
     )
   }
@@ -39,9 +39,13 @@ export function NewVehicleModal({ onClose, onDone }: { onClose: () => void; onDo
           />
         </Field>
         <Field label="Type">
-          <select value={type} onChange={(event) => setType(event.target.value as 'tracteur' | 'porteur')}>
+          <select value={type} onChange={(event) => setType(event.target.value as VehicleKind)}>
             <option value="tracteur">Tracteur</option>
             <option value="porteur">Porteur</option>
+            <option value="leger">Véhicule léger</option>
+            <option value="bus">Bus</option>
+            <option value="engin">Engin</option>
+            <option value="installation">Installation technique</option>
           </select>
         </Field>
         <Field label="Marque">
@@ -50,7 +54,7 @@ export function NewVehicleModal({ onClose, onDone }: { onClose: () => void; onDo
         <Field label="Modèle">
           <input value={model} onChange={(event) => setModel(event.target.value)} />
         </Field>
-        <Field label="Kilométrage actuel">
+        <Field label="Kilométrage actuel (facultatif)">
           <input
             inputMode="numeric"
             value={mileage}
